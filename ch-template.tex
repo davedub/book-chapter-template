@@ -1,0 +1,320 @@
+\documentclass[
+    paper=6in:9in,
+    BCOR=10mm,
+    twoside=true,
+    fontsize=10pt,
+    numbers=enddot, 
+    DIV=calc,
+    open=any,
+    bibliography=totoc, 
+    index=totoc   
+]{scrbook}
+
+\setparsizes{0pt}{1\baselineskip}{1em plus 1fil}
+
+\usepackage[
+    paperwidth=6in,
+    paperheight=9in,
+    top=0.85in,
+    bottom=0.85in,
+    inner=0.85in,   
+    outer=0.65in,   
+    footskip=0.4in  
+]{geometry}
+
+\setlength{\headheight}{13.59999pt}
+\addtolength{\topmargin}{-1.59999pt}
+
+\usepackage[english]{babel}
+
+%%%%%%  FONTS & CORE SETTINGS %%%%%%
+
+\usepackage[sfdefault]{cabin}
+\usepackage{fontspec}
+\setmonofont{Courier New Bold}
+
+\usepackage{enumitem}
+\usepackage{graphicx}
+
+% Space & Layout adjustments
+\addtolength{\skip\footins}{1pc plus 2pt}
+\setlength{\footnotesep}{\baselineskip}
+\usepackage{changepage}
+\usepackage[hang]{footmisc}
+
+\usepackage{blindtext}
+
+\setkomafont{section}{\normalfont\large\centering}
+\setkomafont{subsection}{\normalfont\large\centering}
+
+% specifies how much overfull hbox may exceed margin before 
+% TeX reports overfull-box warning.
+\hbadness=99999 
+\hfuzz=30pt 
+\vfuzz=30pt 
+
+% to group entries as articles or books
+
+% \defbibfilter{articlesandother}{
+%   type=article or
+%   type=misc or
+%   type=thesis
+% }
+
+% \defbibfilter{booksandother}{
+%   type=book or
+%   type=incollection or
+%   type=inbook
+% }
+
+
+\usepackage{hyphenat}
+\usepackage{csquotes}
+\DeclareFontSeriesDefault[sf]{bf}{bx}
+
+\usepackage{quoting}
+\quotingsetup{
+  leftmargin=1.65em,
+  rightmargin=1.65em,
+  indentfirst=false
+}
+\renewcommand{\quotingfont}{\setstretch{1}}
+
+% 'text companion for symbols' package
+\usepackage{textcomp}
+\usepackage{setspace}
+
+%%%% Bibliography
+
+\usepackage[
+    authordate,
+%    noibid, prevents parencite to page num only
+    backend=biber,
+    sorting=nyt,
+    hyperref=true,
+]{biblatex-chicago}
+
+
+
+%%%% Hyperlinks
+
+\usepackage[dvipsnames]{xcolor}
+\usepackage{xurl}
+
+\usepackage[
+  hyperfootnotes=true,
+  colorlinks=true,
+  urlcolor=NavyBlue,
+  linkcolor=black,
+  citecolor=black,
+]{hyperref}
+
+\renewcommand{\UrlFont}{\ttfamily\bfseries\footnotesize}
+
+\usepackage{xcolor}
+
+\DeclareFieldFormat{url}{{\small\ttfamily\color{blue}\url{#1}}}
+
+%%%%%%  ENOTEZ (ENDNOTES) %%%%%%
+
+\usepackage{enotez}
+
+% Clean paragraph instance definition (removed invalid zi4 font call)
+\DeclareInstance{enotez-list}{paragraph}{paragraph}
+  {
+    format = \normalfont, 
+    number = \textsuperscript{#1}, 
+    heading = \section*{#1}
+  }
+
+\DeclareInstance{enotez-list}{custom}{paragraph}
+  {
+    heading = \chapter*{#1},
+    notes-sep = 0.3\baselineskip,
+    number = \textsuperscript{#1},
+    format = \normalfont
+  }
+
+\setenotez{
+  list-name = {},
+  list-heading = {}, 
+  list-style = paragraph,  
+  reset = true,  
+  backref = true 
+}
+
+\newcommand{\enoteznotesheading}{%
+  \noindent{\normalfont\normalsize\rmfamily\scshape End Notes}\par%
+  \addcontentsline{toc}{section}{End Notes}%
+}
+
+%%%  to center bib heading %%%
+% In your preamble:
+\defbibheading{centeredbib}[\bibname]{%
+  \chapter*{%
+    \centering
+    \normalfont\Large #1%
+  }%
+  \markboth{#1}{#1}%
+}
+
+%%%  MORE OVERRIDES & MACROS %%%
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand*{\mkibid}[1]{\mkbibemph{#1}}
+
+% Convert footnotes to endnotes
+\let\footnote=\endnote
+
+\newcommand{\footibid}{\textit{ibid.}}
+\addbibresource{cites-template.bib} %Imports bibliography file
+\widowpenalty10000
+\clubpenalty10000
+
+\setlength{\marginparwidth}{6pt}
+\setlength{\marginparsep}{12pt}
+\setlength{\emergencystretch}{2em}
+
+\DeclareAutoPunct{.}
+
+\linespread{1.35}
+
+% makes notes on margin match two page layout?
+\usepackage{marginnote}
+\reversemarginpar     
+
+% Lock in typewriter style at start to avoid BibLaTeX/enotez overrides
+\AtBeginDocument{\urlstyle{tt}}
+
+% START: QUOTING CONFIG
+\quotingsetup{
+  vskip=6pt, % sets space above & below quote
+  leftmargin=1.65em,
+  rightmargin=1.65em,
+}
+% END: QUOTING CONFIG
+
+% include entire .bib file in bibliography
+\nocite{*}
+
+%%% use only for "numbered para" draft (N)
+\usepackage{etoolbox}
+
+% ========================================
+%  DRAFT PARA NUMBERING HOOK
+% (should keep par indent working)
+% =====================================
+\newcounter{parano}
+\newif\ifinparano
+
+\AddToHook{para/begin}{%
+  \ifinparano
+  \else
+    \inparanotrue
+    \stepcounter{parano}%
+    \vadjust pre{}%
+    \marginnote{\footnotesize\arabic{parano}}%
+    \inparanofalse
+  \fi
+}
+
+% ------------------------
+\begin{document}
+\begin{spacing}{1.25}
+
+  \begin{center}
+    \setcounter{section}{0} % when set to 0, it moves to I (using Roman numerals)
+    \inparanotrue \section{\normalfont\textsc{Sample Chapter}}
+  \end{center}
+
+  \thispagestyle{plain}
+
+  \vspace{-2mm}
+
+  This is a sample standalone chapter that can be folded into a larger project using subfiles. The format is for a 6x9 book (American style for print,) optimized for two sided printing.
+
+  The format of the chapter as a subfile is much different than this document (not explained here). The bib file for this chapter contains an example of all the major types of citations --- book, article, misc, thesis, inbook, incollection and online --- but only a few cites. All the cites are grouped as either \enquote{articles and publications} or \enquote{books.}
+
+  Most of this is dummy text using the Blindtext package.
+
+  Paragraphs are numbered so that there can be editorial revision based on input of editors, who can refer to the number of the paragraph.
+
+  The next few lines are dummy text. \Blindtext[1] There is another matter to consider here, so let's put a footnote to what it might be right here.\footnote{\cite{Baldwin-2021}.}
+
+  \blindtext[1] After that, he said:
+
+  \begin{quoting}
+    I recognize that if you don't like the smell of a rose in one place, you should try to smell it in another place. I don't know the facts, I don't know the details, but this seems obvious does it not?
+  \end{quoting}
+
+  The next few lines are dummy text. \blindtext[1] Borgon reflected on it further \parencite[177--179]{Borgon-2025}, and then he wrote:
+
+  \begin{quoting}
+    1. Think sociologically and historically before you think legally. Don't substitute legal for sociological categories,
+
+    2. You are not as crazy as you thin you are. t or other agendas  in such a way as to deny solidarity to other victims; oppose all genocidal acts, large or small, by states or armed organizations[.]
+  \end{quoting}
+
+  \noindent
+  In other words, if a trained sociologist, thinking \enquote{in socio-historical} terms, finds there to be \enquote{victims} who have suffered \enquote{regardless of beliefs,} that scholar should feel at liberty to use the term to describe their defeat in a genocidal context, regardless of the merit of defining it as such, in the parlance of legal terminology associated with crimes against humanity.\footnote{\cite{Flambeaugh-2003}.}
+
+  We have one more footnote to put here before we throw in some blind text.\footnote{\cite{Bandyopadhyaya-1977}.} \blindtext[1] All of this, of course, was total nonsense \parencite[26]{Abnerson-2018}:
+
+  \begin{quoting}
+    Yep, absolutely total nonsense. \blindtext[1]
+  \end{quoting}
+
+  Upon completing this chapter, the author fell asleep \parencite{Garner-2009}.
+
+\end{spacing}
+
+% \clearpage (optional; if desired, uncomment)
+
+\inparanotrue \Large\bfseries{\vspace{.2em}Chapter I Notes}
+\vspace*{-.5em}
+
+\vspace{-2em}
+\normalfont\normalsize{
+  \inparanotrue \small\setstretch{1} \printendnotes
+}
+
+% \clearpage (uncomment if desired)
+
+% from earlier effort, but don't use
+% \begin{center}
+%   \hspace{2em}\normalfont\Large{Bibliography}
+% \end{center}
+
+% 1. Print the main Bibliography chapter/section heading once
+
+\printbibheading[heading=centeredbib, title={Bibliography}]
+
+{
+  \setstretch{1}
+  % Section 1: Books (including anthologies and book chapters)
+  \printbibliography[
+    heading=subbibliography,
+    title={Books},
+    nottype=article,
+    nottype=thesis,
+    nottype=inbook,
+    nottype=misc,
+    segment=1,
+    notkeyword=exclude
+  ]
+}
+{
+  \setstretch{1}
+  % Articles and Publications (everything not inside a book)
+  \printbibliography[
+    heading=subbibliography,
+    title={Articles and Publications},
+    nottype=book,
+    nottype=incollection,
+    segment=1,
+    notkeyword=exclude
+  ]
+}
+
+
+\end{document}
