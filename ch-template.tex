@@ -47,11 +47,14 @@
 \usepackage{changepage}
 \usepackage[hang]{footmisc}
 
-\setkomafont{section}{\normalfont\large\centering}
-\setkomafont{subsection}{\normalfont\large\centering}
+\renewcommand{\thesection}{\Roman{section}}
+\setkomafont{section}
+{\normalfont\large\textsc\raggedright}
+\setkomafont{subsection}{\normalfont\large\raggedright}
+\renewcommand{\raggedsection}{\raggedright}
+\renewcommand*{\sectionformat}{\thesection\autodot\hspace{1em}}
 
-% specifies how much overfull hbox may exceed margin before 
-% overfull-box warning is reported.
+% specifies how much overfull hbox may exceed margin before overfull-box warning is reported.
 \hbadness=99999 
 \hfuzz=30pt 
 \vfuzz=30pt 
@@ -210,54 +213,52 @@
 
 \begin{spacing}{1.25} % or whatever you prefer
 
-  \begin{center}
-    \setcounter{section}{0} % when set to 0, it moves to I (using Roman numerals)
-    \inparanotrue \section{\normalfont\textsc{Sample Chapter}}
-  \end{center}
+\begin{center}
+  \setcounter{section}{0} % when set to 0, it moves to I (using Roman numerals)
+  \inparanotrue \section{\normalfont\textsc{Book Chapter (standalone)}}
+\end{center}
 
-  \thispagestyle{plain}
+\vspace{-3em}
+{\inparanotrue  \normalfont\footnotesize{(approximately x [number of] words)}}
+\thispagestyle{plain}
 
-  \vspace{-2mm} % or whatever you prefer
+\vspace{-2mm} % or whatever you prefer
 
-  This is a sample standalone chapter that can be folded into a larger project using subfiles. The format is for a 6x9 book (American style for print,) optimized for two sided printing.
+This is a sample standalone chapter that can be folded into a larger project using subfiles. The format is for a 6x9 book (American style for print,) optimized for two sided printing. The format of the chapter as a subfile is much different than this document (not explained here). The bib file for this chapter contains an example of all the major types of citations --- book, article, misc, thesis, inbook, incollection and online --- but only a few cites. All the cites are grouped as either \enquote{articles and publications} or \enquote{books.}
 
-  The format of the chapter as a subfile is much different than this document (not explained here). The bib file for this chapter contains an example of all the major types of citations --- book, article, misc, thesis, inbook, incollection and online --- but only a few cites. All the cites are grouped as either \enquote{articles and publications} or \enquote{books.}
+Most of this is dummy text using the Blindtext package \parencite{Lickert-2012}. Another option for \enquote{text filler} is the lipsum package. They are both fairly useless, except for filler purposes. Paragraphs are numbered so that there can be editorial revision based on input of editors, who can refer to the number of the paragraph.
 
-  Most of this is dummy text using the Blindtext package \parencite{Lickert-2012}. Another option for \enquote{text filler} is the lipsum package. They are both fairly useless, except for filler purposes.
+The next few lines are dummy text. \blindtext[1] There is another matter to consider here, so let's put a footnote to what it might be right here.\footnote{\cite{Baldwin-2021}.}
 
-  Paragraphs are numbered so that there can be editorial revision based on input of editors, who can refer to the number of the paragraph.
+But to a certain extent, this may or may not be true. \blindtext[1] After that, he said:
 
-  The next few lines are dummy text. \blindtext[1] There is another matter to consider here, so let's put a footnote to what it might be right here.\footnote{\cite{Baldwin-2021}.}
+\begin{quoting}
+  I recognize that if you don't like the smell of a rose in one place, you should try to smell it in another place. I don't know the facts, I don't know the details, but this seems obvious does it not?
+\end{quoting}
 
-  But to a certain extent, this may or may not be true. \blindtext[1] After that, he said:
+The next few lines are more dummy text but from the lipsum package. \lipsum[1] After hearing the counter-arguments, Borgon reflected on the situation further \parencite[177--179]{Borgon-2025}, and then he wrote:
 
-  \begin{quoting}
-    I recognize that if you don't like the smell of a rose in one place, you should try to smell it in another place. I don't know the facts, I don't know the details, but this seems obvious does it not?
-  \end{quoting}
+\begin {quoting}
+\inparanotrue{1. Think sociologically and historically before you think legally. Don't substitute legal for sociological categories,}
 
-  The next few lines are more dummy text but from the lipsum package. \lipsum[1] After hearing the counter-arguments, Borgon reflected on the situation further \parencite[177--179]{Borgon-2025}, and then he wrote:
+\inparanotrue{2. You are not as crazy as you think you are. As for or other agendas, there is no way to deny the suffering of to other victims and the need to oppose all genocidal acts, large or small, by states or armed organizations \ldots\ but there is still the matter of whether such things actually took place.}
 
-  \begin{quoting}
-    1. Think sociologically and historically before you think legally. Don't substitute legal for sociological categories,
+\end{quoting}
 
-    2. You are not as crazy as you think you are. As for or other agendas, there is no way to deny the suffering of to other victims and the need to oppose all genocidal acts, large or small, by states or armed organizations \ldots\ but there is still the matter of whether such things actually took place.
-  \end{quoting}
+\noindent
+In other words, if a trained sociologist, thinking \enquote{in socio-historical} terms, finds that \enquote{regardless of beliefs,} he or she cannot use the term to describe the condition in a general context, then, in the parlance of legal terminology associated with crimes against humanity, that's understandable.\footnote{\cite{Flambeaugh-2003}.}
 
-  \noindent
-  In other words, if a trained sociologist, thinking \enquote{in socio-historical} terms, finds that \enquote{regardless of beliefs,} he or she cannot use the term to describe the condition in a general context, then, in the parlance of legal terminology associated with crimes against humanity, that's understandable.\footnote{\cite{Flambeaugh-2003}.}
+Here is one more footnote before we throw in the towel and a little more blind text.\footnote{\cite{Bandyopadhyaya-1977}.} \blindtext[1] All of this, of course, was total nonsense \parencite[26]{Abnerson-2018}:
 
+\begin{quoting}
+  Yep, absolutely total nonsense. \blindtext[1]
+\end{quoting}
 
-  Here is one more footnote before we throw in the towel and a little more blind text.\footnote{\cite{Bandyopadhyaya-1977}.} \blindtext[1] All of this, of course, was total nonsense \parencite[26]{Abnerson-2018}:
+Upon completing this chapter, the author fell asleep \parencite{Garner-2009}. And that, my friends, is a sample chapter of a book that is edited on a standalone basis before it is incorporated into a larger project as a subfile. Why do it this way? To reduce compile time of the larger project, and to focus on the subject on a chapter-by-chapter basis.
 
-  \begin{quoting}
-    Yep, absolutely total nonsense. \blindtext[1]
-  \end{quoting}
+Next, let's add a list of four points. \blinditemize[4]
 
-  Upon completing this chapter, the author fell asleep \parencite{Garner-2009}. And that, my friends, is a sample chapter of a book that is edited on a standalone basis before it is incorporated into a larger project as a subfile. Why do it this way? To reduce compile time of the larger project, and to focus on the subject on a chapter-by-chapter basis.
-
-  Next, let's add a list of four points. \blinditemize[4]
-
-  Lastly, more blind text follows. And then we are done. \Blindtext[1]
+Lastly, more blind text follows. And then we are done. \Blindtext[1]
 
 \end{spacing}
 
@@ -274,7 +275,7 @@
 % \clearpage (uncomment if desired)
 
 % Print main heading once
-\printbibheading[heading=centeredbib, title={Bibliography}]
+\printbibheading[heading=centeredbib, title={\bfseries{Bibliography}}]
 
 {
   \setstretch{1}
