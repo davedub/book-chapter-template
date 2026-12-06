@@ -224,6 +224,9 @@ TSWLatexianTemp*
 # do not track folder
 /donottrack/*
 
+# prior-versions folder
+/prior-versions/*
+
 # auto folder when using emacs and auctex
 /auto/*
 
