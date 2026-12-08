@@ -22,18 +22,18 @@
     headheight=15pt
 ]{geometry}
 
-% SETS INDENT, but only AFTER geometry package loads
-% \setparsizes{20mm}{0pt plus 1pt}{0pt plus 1fil}
-\setparsizes{1.5em}{4pt plus 1pt}{0pt plus 1fil}
-
 \usepackage[english]{babel}
 \usepackage[random]{blindtext}
 \usepackage{lipsum}
 
 %%%%%%  FONTS & CORE SETTINGS %%%%%%
 \usepackage{fontspec}
-% \setsansfont{Cabin}
 \usepackage[sfdefault]{cabin}
+\setmainfont{Cabin}[
+  SmallCapsFeatures={Letters=SmallCaps},
+  SlantedFont={* Italic},
+  SlantedFeatures={SmallCapsFeatures={Letters=SmallCaps}}
+]
 \setmonofont{Courier New Bold}
 
 \usepackage{enumitem}
@@ -106,7 +106,7 @@
 \DeclareAutoPunct{.}
 
 \AtBeginBibliography{\inparanotrue}
-\addbibresource{cites-template.bib}
+\addbibresource{ch-template.bib}
 \nocite{*}
 
 \defbibheading{centeredbib}[\bibname]{%
@@ -142,56 +142,6 @@
 \renewcommand{\UrlFont}{\ttfamily\bfseries\footnotesize}
 \DeclareFieldFormat{url}{{\small\ttfamily\color{blue}\url{#1}}}
 \AtBeginDocument{\urlstyle{tt}}
-
-% %%  PARAGRAPH NUMBERING HOOK %%%%%%
-% %%%% https://share.google/aimode/YMj0bGxUC7KbCxpwf
-% \newcounter{parano}
-% \newif\ifinparano
-
-% % Helper for individual unnumbered paragraphs/headings
-% \newcommand{\noparano}[1]{{\inparanotrue #1\par}}
-
-% % Start active at document body
-% \AddToHook{begindocument/end}{\inparanofalse}
-
-% % 1. Disable para numbering during entire page-output routine (all headers, footers, page breaks)
-% \makeatletter
-% \let\orig@outputpage\@outputpage
-% \def\@outputpage{%
-%   \begingroup
-%     \inparanotrue
-%     \orig@outputpage
-%   \endgroup
-% }
-% \makeatother
-
-% % 2. Suppress in chapter and section headings safely via KOMA-Script font hooks
-% \addtokomafont{chapter}{\inparanotrue}
-% \addtokomafont{section}{\inparanotrue}
-% \addtokomafont{subsection}{\inparanotrue}
-
-% % 3. Suppress inside lists, blockquotes, endnotes, and bibliography
-% \AddToHook{env/itemize/begin}{\inparanotrue}
-% \AddToHook{env/enumerate/begin}{\inparanotrue}
-% \AddToHook{env/quoting/begin}{\inparanotrue}
-% \AddToHook{cmd/printendnotes/before}{\inparanotrue}
-% \AddToHook{cmd/printendnotes/after}{\inparanofalse}
-
-% % 4. Main paragraph hook
-% \makeatletter
-% \AddToHook{para/begin}{%
-%   \ifinparano\else        % Skip headers, footers, headings, lists, quotes, endnotes, bib
-%   \ifinner\else           % Skip parboxes, minipages, table cells
-%   \if@noskipsec\else      % Skip section headings
-%   \if@inlabel\else        % Skip list labels
-%     \inparanotrue
-%     \stepcounter{parano}%
-%     \marginnote{\footnotesize\arabic{parano}}%
-%     \inparanofalse
-%     \ignorespaces
-%   \fi\fi\fi\fi
-% }
-% \makeatother
 
 %%%%%%  PARAGRAPH NUMBERING HOOK (Pure \llap, no marginnote) %%%%%%
 \newcounter{parano}
@@ -253,46 +203,45 @@
 }
 \makeatother
 
-% % 4. Main paragraph hook using zero-width \llap
-% \makeatletter
-% \AddToHook{para/begin}{%
-%   \ifinparano\else        % Skip headers, footers, headings, lists, quotes, endnotes, bib
-%   \ifinner\else           % Skip parboxes, minipages, table cells
-%   \if@noskipsec\else      % Skip section headings
-%   \if@inlabel\else        % Skip list labels
-%     \inparanotrue
-%     \stepcounter{parano}%
-%     \llap{%
-%       {\footnotesize\arabic{parano}}%
-%       \hspace{\marginparsep}%
-%       \hspace{\if@afterindent\parindent\else 0pt\fi}%
-%     }%
-%     \inparanofalse
-%   \fi\fi\fi\fi
-% }
-% \makeatother
-
-
 %%  HEADERS & FOOTERS 
-\usepackage[automark]{scrlayer-scrpage}
+\usepackage[automark,autooneside=false]{scrlayer-scrpage}
+\automark[chapter]{chapter}
 \clearpairofpagestyles
-\ihead{\headmark}
-\ohead*{\pagemark}
 
+% Outer margins: page numbers (starred so they also appear on chapter opening pages)
+\lehead*{\pagemark}
+\rohead*{\pagemark}
 
-% Place right before \begin{document}
+% Inner margins: book title on even (left) pages, chapter title on odd (right) pages
+\rehead{\textsc{UN-Raveling the Jewish State}} % book title goes here
+\lohead{\textsc{\headmark}}
+
+\newlength{\bookparindent}
+\newlength{\bookparskip}
+\setlength{\bookparindent}{1.5em}
+\setlength{\bookparskip}{0pt} % Change to e.g. 1.5pt or 0.25ex later
+
+% SETS INDENT, after geometry package loads
+\setparsizes{\bookparindent}{\bookparskip}{0pt plus 1fil}
 \AfterCalculatingTypearea{%
-  \setparsizes{1.5em}{4pt plus 1pt}{0pt plus 1fil}%
+  \setparsizes{\bookparindent}{\bookparskip}{0pt plus 1fil}%
 }
+% zero parskip (for now) 
 \AtBeginDocument{%
-  \setparsizes{1.5em}{4pt plus 1pt}{0pt plus 1fil}%
+  \setparsizes{1.5em}{0pt}{0pt plus 1fil}%
 }
+% minimal parksip (maybe later)
+% \AfterCalculatingTypearea{%
+%   \setparsizes{1.5em}{0.25ex}{0pt plus 1fil}%
+% }
+% \AtBeginDocument{%
+%   \setparsizes{1.5em}{0.25ex}{0pt plus 1fil}%
+% }
+
 
 % LTeX: enabled=true
 \begin{document}
-
 \pagestyle{scrheadings}
-
 \setcounter{chapter}{0}
 \chapter{Book Chapter (standalone)}
 \vspace{-1em}
